@@ -4,7 +4,7 @@ Beginner-friendly, tested C solutions for the [UPES Basic Coding with C question
 
 ## Layout
 
-Each `Day_XXX/` folder has two standalone compile targets, `qNNN.c`. The original problem statement is preserved in a leading comment. Shared implementation is in `common/solutions.c` so every day wrapper stays small and its mapping is explicit.
+Each `Day_XXX/` folder has two self-contained programs, `qNNN.c`. Every question file includes the complete C implementation needed to compile and run that question; it does not import a shared solution file. The original problem statement is preserved in a leading comment.
 
 ## Build and run
 

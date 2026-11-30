@@ -7,6 +7,7 @@ and Q45).  See TEST_RESULTS.md after execution.
 """
 from pathlib import Path
 import subprocess
+import os
 from concurrent.futures import ThreadPoolExecutor
 
 root = Path(__file__).resolve().parents[1]
@@ -28,8 +29,9 @@ def compile_question(q):
     compiled=subprocess.run(['gcc','-std=c11','-Wall','-Wextra','-Werror',str(source),'-o',str(binary),'-lm'],capture_output=True,text=True)
     if compiled.returncode:
         raise SystemExit(f'Q{q:03d} did not compile:\n{compiled.stderr}')
-with ThreadPoolExecutor(max_workers=8) as pool:
-    list(pool.map(compile_question, inputs))
+if not os.environ.get('SKIP_COMPILE'):
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(compile_question, inputs))
 for q, data in inputs.items():
     binary=root/'build'/f'q{q:03d}'
     run=subprocess.run([str(binary)],input=data+'\n',capture_output=True,text=True)
